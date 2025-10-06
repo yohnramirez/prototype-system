@@ -1,0 +1,135 @@
+<div class="viewport">
+    <mat-card class="page">
+
+        <h1>Nueva capacitación</h1>
+
+        <mat-card class="box">
+            <h2>Datos de capacitación</h2>
+
+            <form class="grid" [formGroup]="form" (ngSubmit)="submit()">
+                <!-- Tipo de entrenamiento -->
+                <mat-form-field appearance="outline">
+                    <mat-label>Tipo de entrenamiento</mat-label>
+                    <mat-select formControlName="trainingType" required>
+                        @for (t of trainingTypes; track t.value) {
+                        <mat-option [value]="t.value">{{ t.label }}</mat-option>
+                        }
+                    </mat-select>
+
+                    @if (form.controls.trainingType.invalid) {
+                    <mat-error>Requerido</mat-error>
+                    }
+
+                </mat-form-field>
+
+                <!-- Modalidad -->
+                <mat-form-field appearance="outline">
+                    <mat-label>Modalidad</mat-label>
+                    <mat-select formControlName="modality" required>
+                        @for (m of modalities; track m.value) {
+                        <mat-option [value]="m.value">{{ m.label }}</mat-option>
+                        }
+                    </mat-select>
+
+                    @if (form.controls.modality.invalid) {
+                    <mat-error>Requerido</mat-error>
+                    }
+
+                </mat-form-field>
+
+                <!-- Ciudad -->
+                <mat-form-field appearance="outline">
+                    <mat-label>Ciudad</mat-label>
+                    <mat-select formControlName="city" required>
+                        @for (c of cities; track c.value) {
+                        <mat-option [value]="c.value">{{ c.label }}</mat-option>
+                        }
+                    </mat-select>
+                    @if (form.controls.city.invalid) {
+                    <mat-error>Requerido</mat-error>
+                    }
+                </mat-form-field>
+
+                <!-- Línea de negocio -->
+                <mat-form-field appearance="outline">
+                    <mat-label>Línea de negocio</mat-label>
+                    <mat-select formControlName="businessLine" required>
+                        @for (m of businessLines; track m.value) {
+                        <mat-option [value]="m.value">{{ m.label }}</mat-option>
+                        }
+                    </mat-select>
+                    @if (form.controls.businessLine.invalid) {
+                    <mat-error>Requerido</mat-error>
+                    }
+                </mat-form-field>
+
+                <!-- Fecha de inicio -->
+                <mat-form-field appearance="outline">
+                    <mat-label>Fecha de inicio</mat-label>
+                    <input matInput [matDatepicker]="startDp" formControlName="startDate" required>
+                    <mat-datepicker-toggle matSuffix [for]="startDp"></mat-datepicker-toggle>
+                    <mat-datepicker #startDp></mat-datepicker>
+                    @if (form.controls.startDate.invalid) {
+                    <mat-error>Requerido</mat-error>
+                    }
+                </mat-form-field>
+
+                <!-- Fecha de cierre -->
+                <mat-form-field appearance="outline">
+                    <mat-label>Fecha de cierre</mat-label>
+                    <input matInput [matDatepicker]="endDp" formControlName="endDate" required>
+                    <mat-datepicker-toggle matSuffix [for]="endDp"></mat-datepicker-toggle>
+                    <mat-datepicker #endDp></mat-datepicker>
+                    @if (form.controls.businessLine.invalid) {
+                    <mat-error>Requerido</mat-error>
+                    }
+                    @else if (!datesValid()) {
+                    <mat-hint>Debe ser >= inicio</mat-hint>
+                    }
+                </mat-form-field>
+
+                <!-- Vacantes requeridas -->
+                <mat-form-field appearance="outline">
+                    <mat-label>Vacantes requeridas</mat-label>
+                    <input matInput type="number" min="1" step="1" formControlName="quota" required>
+                    @if (form.controls.quota.invalid) {
+                    <mat-error>Minimo 1</mat-error>
+                    }
+                </mat-form-field>
+
+                <!-- Formador asignado -->
+                <mat-form-field appearance="outline">
+                    <mat-label>Formador asignado</mat-label>
+                    <mat-select formControlName="trainerId" required>
+                        @for (m of trainers; track m.value) {
+                        <mat-option [value]="m.value">{{ m.label }}</mat-option>
+                        }
+                    </mat-select>
+                    @if (form.controls.trainerId.invalid) {
+                    <mat-error>Requerido</mat-error>
+                    }
+                </mat-form-field>
+
+                <!-- Centro de costos -->
+                <mat-form-field appearance="outline">
+                    <mat-label>Centro de costos</mat-label>
+                    <input matInput formControlName="costCenter" placeholder="0">
+                    @if (form.controls.costCenter.invalid) {
+                    <mat-error>Solo numeros permitidos</mat-error>
+                    }
+                </mat-form-field>
+
+                <!-- Espaciador para cuadrar grilla -->
+                <div class="spacer"></div>
+
+                <!-- Acciones -->
+                <div class="actions">
+                    <button type="button" mat-stroked-button (click)="goBack()">Regresar</button>
+                    <button type="submit" mat-raised-button color="primary" [disabled]="form.invalid || !datesValid()">
+                        Guardar
+                    </button>
+                </div>
+            </form>
+        </mat-card>
+    </mat-card>
+</div>

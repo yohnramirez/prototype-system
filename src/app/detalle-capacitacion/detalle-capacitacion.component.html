@@ -1,0 +1,281 @@
+<div class="viewport">
+    <mat-card class="page">
+        <h1>Capacitación #{{ training.id }}</h1>
+
+        <mat-tab-group>
+            <!-- ================== TAB: Información ================== -->
+            <mat-tab label="Información">
+                <div class="tab-pad">
+                    <h2>Datos de capacitación</h2>
+
+                    <form class="grid" [formGroup]="form" (ngSubmit)="save()">
+                        <!-- Tipo -->
+                        <mat-form-field appearance="outline">
+                            <mat-label>Tipo de entrenamiento</mat-label>
+                            <mat-select formControlName="type" required>
+                                @for (t of store.trainingTypes; track t.value) {
+                                <mat-option [value]="t.value">{{ t.label }}</mat-option>
+                                } @empty {
+                                <mat-option disabled>Sin tipos disponibles</mat-option>
+                                }
+                            </mat-select>
+                            @if (form.controls.type.invalid) { <mat-error>Requerido</mat-error> }
+                        </mat-form-field>
+
+                        <!-- Modalidad -->
+                        <mat-form-field appearance="outline">
+                            <mat-label>Modalidad</mat-label>
+                            <mat-select formControlName="modality" required>
+                                <mat-option value="virtual">Virtual</mat-option>
+                                <mat-option value="presencial">Presencial</mat-option>
+                                <mat-option value="mixta">Mixta</mat-option>
+                            </mat-select>
+                            @if (form.controls.modality.invalid) { <mat-error>Requerido</mat-error> }
+                        </mat-form-field>
+
+                        <!-- Ciudad -->
+                        <mat-form-field appearance="outline">
+                            <mat-label>Ciudad</mat-label>
+                            <mat-select formControlName="city" required>
+                                @for (c of store.cities; track c.value) {
+                                <mat-option [value]="c.value">{{ c.label }}</mat-option>
+                                } @empty {
+                                <mat-option disabled>Sin ciudades</mat-option>
+                                }
+                            </mat-select>
+                            @if (form.controls.city.invalid) { <mat-error>Requerido</mat-error> }
+                        </mat-form-field>
+
+                        <!-- Línea de negocio -->
+                        <mat-form-field appearance="outline">
+                            <mat-label>Línea de negocio</mat-label>
+                            <mat-select formControlName="businessLine" required>
+                                @for (l of store.businessLines; track l.value) {
+                                <mat-option [value]="l.value">{{ l.label }}</mat-option>
+                                } @empty {
+                                <mat-option disabled>Sin líneas disponibles</mat-option>
+                                }
+                            </mat-select>
+                            @if (form.controls.businessLine.invalid) { <mat-error>Requerido</mat-error> }
+                        </mat-form-field>
+
+                        <!-- Fecha de inicio -->
+                        <mat-form-field appearance="outline">
+                            <mat-label>Fecha de inicio</mat-label>
+                            <input matInput [matDatepicker]="startDp" formControlName="startDate" required>
+                            <mat-datepicker-toggle matSuffix [for]="startDp"></mat-datepicker-toggle>
+                            <mat-datepicker #startDp></mat-datepicker>
+                            @if (form.controls.startDate.invalid) { <mat-error>Requerido</mat-error> }
+                        </mat-form-field>
+
+                        <!-- Fecha de cierre -->
+                        <mat-form-field appearance="outline">
+                            <mat-label>Fecha de cierre</mat-label>
+                            <input matInput [matDatepicker]="endDp" formControlName="endDate" required>
+                            <mat-datepicker-toggle matSuffix [for]="endDp"></mat-datepicker-toggle>
+                            <mat-datepicker #endDp></mat-datepicker>
+                            @if (form.controls.endDate.invalid) { <mat-error>Requerido</mat-error> }
+                            @else if (!datesValid()) { <mat-hint>Debe ser ≥ inicio</mat-hint> }
+                        </mat-form-field>
+
+                        <!-- Vacantes -->
+                        <mat-form-field appearance="outline">
+                            <mat-label>Vacantes requeridas</mat-label>
+                            <input matInput type="number" min="1" step="1" formControlName="quota" required>
+                            @if (form.controls.quota.invalid) { <mat-error>Mínimo 1</mat-error> }
+                        </mat-form-field>
+
+                        <!-- Formador -->
+                        <mat-form-field appearance="outline">
+                            <mat-label>Formador asignado</mat-label>
+                            <mat-select formControlName="trainerId" required>
+                                @for (f of store.trainers; track f.value) {
+                                <mat-option [value]="f.value">{{ f.label }}</mat-option>
+                                } @empty {
+                                <mat-option disabled>Sin formadores</mat-option>
+                                }
+                            </mat-select>
+                            @if (form.controls.trainerId.invalid) { <mat-error>Requerido</mat-error> }
+                        </mat-form-field>
+
+                        <!-- Centro de costos -->
+                        <mat-form-field appearance="outline">
+                            <mat-label>Centro de costos</mat-label>
+                            <input matInput formControlName="costCenter" placeholder="0">
+                            @if (form.controls.costCenter.invalid) { <mat-error>Solo números</mat-error> }
+                        </mat-form-field>
+
+                        <!-- Acciones -->
+                        <div class="actions">
+                            <button type="button" mat-stroked-button (click)="goBack()">Regresar</button>
+                            <button type="submit" mat-raised-button color="primary"
+                                [disabled]="form.invalid || !datesValid()">Guardar</button>
+                        </div>
+                    </form>
+                </div>
+            </mat-tab>
+
+            <!-- ================== TAB: Participantes ================== -->
+            <mat-tab label="Participantes">
+                <div class="tab-pad">
+                    <div class="toolbar">
+                        <button mat-raised-button color="primary" (click)="addParticipantDemo()">
+                            <mat-icon>person_add</mat-icon>&nbsp;Agregar (demo)
+                        </button>
+                    </div>
+
+                    <table mat-table [dataSource]="training.participants">
+                        <ng-container matColumnDef="document">
+                            <th mat-header-cell *matHeaderCellDef>Documento</th>
+                            <td mat-cell *matCellDef="let p">{{ p.document }}</td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="name">
+                            <th mat-header-cell *matHeaderCellDef>Nombre</th>
+                            <td mat-cell *matCellDef="let p">{{ p.name }}</td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="email">
+                            <th mat-header-cell *matHeaderCellDef>Correo</th>
+                            <td mat-cell *matCellDef="let p">{{ p.email }}</td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="actions">
+                            <th mat-header-cell *matHeaderCellDef>Opciones</th>
+                            <td mat-cell *matCellDef="let p">
+                                <button mat-icon-button color="warn" (click)="removeParticipant(p.id)" title="Eliminar">
+                                    <mat-icon>delete</mat-icon>
+                                </button>
+                            </td>
+                        </ng-container>
+
+                        <tr mat-header-row *matHeaderRowDef="displayedCols"></tr>
+                        <tr mat-row *matRowDef="let row; columns: displayedCols;"></tr>
+                        <tr class="mat-row" *matNoDataRow>
+                            <td colspan="4" class="no-data">Sin participantes</td>
+                        </tr>
+                    </table>
+                </div>
+            </mat-tab>
+
+            <!-- ================== TAB: Asistencia ================== -->
+            <mat-tab label="Asistencia">
+                <div class="tab-pad">
+                    <table mat-table [dataSource]="training.attendance">
+                        <ng-container matColumnDef="date">
+                            <th mat-header-cell *matHeaderCellDef>Fecha</th>
+                            <td mat-cell *matCellDef="let d">{{ d.date | date:'yyyy-MM-dd' }}</td>
+                        </ng-container>
+                        <ng-container matColumnDef="present">
+                            <th mat-header-cell *matHeaderCellDef>Presentes</th>
+                            <td mat-cell *matCellDef="let d">{{ d.present }}</td>
+                        </ng-container>
+                        <ng-container matColumnDef="absent">
+                            <th mat-header-cell *matHeaderCellDef>Ausentes</th>
+                            <td mat-cell *matCellDef="let d">{{ d.absent }}</td>
+                        </ng-container>
+
+                        <tr mat-header-row *matHeaderRowDef="['date','present','absent']"></tr>
+                        <tr mat-row *matRowDef="let row; columns: ['date','present','absent'];"></tr>
+                        <tr class="mat-row" *matNoDataRow>
+                            <td colspan="3" class="no-data">Sin registros</td>
+                        </tr>
+                    </table>
+                </div>
+            </mat-tab>
+
+            <!-- ================== TAB: Notas ================== -->
+            <mat-tab label="Notas">
+                <div class="tab-pad">
+                    <!-- Formulario de nueva nota -->
+                    <form class="notes-grid" [formGroup]="noteForm" (ngSubmit)="addNote()">
+                        <mat-form-field appearance="outline">
+                            <mat-label>Tipo</mat-label>
+                            <mat-select formControlName="kind" required>
+                                @for (k of NOTE_KINDS; track k) {
+                                <mat-option [value]="k">{{ k }}</mat-option>
+                                }
+                            </mat-select>
+                            @if (noteForm.controls.kind.invalid) { <mat-error>Requerido</mat-error> }
+                        </mat-form-field>
+
+                        <mat-form-field appearance="outline">
+                            <mat-label>Fecha relacionada</mat-label>
+                            <input matInput [matDatepicker]="rdp" formControlName="relatedDate">
+                            <mat-datepicker-toggle matSuffix [for]="rdp"></mat-datepicker-toggle>
+                            <mat-datepicker #rdp></mat-datepicker>
+                        </mat-form-field>
+
+                        <mat-form-field appearance="outline">
+                            <mat-label>Participante (opcional)</mat-label>
+                            <mat-select formControlName="participantId">
+                                @for (p of training.participants; track p.id) {
+                                <mat-option [value]="p.id">{{ p.name }} · {{ p.document }}</mat-option>
+                                } @empty {
+                                <mat-option disabled>Sin participantes</mat-option>
+                                }
+                            </mat-select>
+                        </mat-form-field>
+
+                        <mat-form-field appearance="outline">
+                            <mat-label>Puntaje (opcional)</mat-label>
+                            <input matInput type="number" min="0" formControlName="score" placeholder="Ej: 18">
+                        </mat-form-field>
+
+                        <mat-form-field appearance="outline">
+                            <mat-label>Máximo</mat-label>
+                            <input matInput type="number" min="1" formControlName="maxScore" placeholder="Ej: 20">
+                        </mat-form-field>
+
+                        <mat-form-field class="full" appearance="outline">
+                            <mat-label>Título (opcional)</mat-label>
+                            <input matInput formControlName="title" maxlength="120">
+                        </mat-form-field>
+
+                        <mat-form-field class="full" appearance="outline">
+                            <mat-label>Descripción</mat-label>
+                            <textarea matInput rows="3" formControlName="text" required></textarea>
+                            @if (noteForm.controls.text.invalid) { <mat-error>Mín. 3 caracteres</mat-error> }
+                        </mat-form-field>
+
+                        <div class="actions">
+                            <button type="submit" mat-raised-button color="primary" [disabled]="noteForm.invalid">
+                                Agregar
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Lista de notas -->
+                    <ul class="note-list">
+                        @for (n of training.notes; track n.id) {
+                        <li>
+                            <div class="note-header">
+                                <mat-chip-set>
+                                    <mat-chip [disabled]="true">{{ n.kind }}</mat-chip>
+                                    @if (n.score != null && n.maxScore != null) {
+                                    <mat-chip [disabled]="true">Puntaje: {{ n.score }}/{{ n.maxScore }}</mat-chip>
+                                    }
+                                    @if (n.participantId != null) {
+                                    <mat-chip [disabled]="true">Para: {{ participantName(n.participantId) }}</mat-chip>
+                                    }
+                                    @if (n.relatedDate) {
+                                    <mat-chip [disabled]="true">Fecha: {{ n.relatedDate | date:'yyyy-MM-dd'
+                                        }}</mat-chip>
+                                    }
+                                </mat-chip-set>
+                                <div class="note-meta">{{ n.author }} · {{ n.createdAt | date:'short' }}</div>
+                            </div>
+
+                            @if (n.title) { <div class="note-title">{{ n.title }}</div> }
+                            <div class="note-text">{{ n.text }}</div>
+                        </li>
+                        } @empty {
+                        <li class="no-data">Sin notas registradas</li>
+                        }
+                    </ul>
+                </div>
+            </mat-tab>
+
+        </mat-tab-group>
+    </mat-card>
+</div>

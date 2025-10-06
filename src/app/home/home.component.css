@@ -1,0 +1,89 @@
+/* Header */
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.header .brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+}
+
+.header .spacer {
+    flex: 1;
+}
+
+.header a[mat-icon-button] {
+    color: #fff;
+}
+
+/* Vista centrada */
+.viewport {
+    min-height: calc(100vh - 64px);
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: #f6f4ff;
+    /* lila muy claro para ir con tu tema */
+}
+
+/* Grid de tarjetas */
+.cards {
+    width: min(1100px, 95vw);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+/* Tarjetas */
+.card {
+    padding: 18px 20px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(76, 29, 149, 0.10);
+}
+
+.card-icon {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
+    background: #ede9fe;
+    /* morado clarito */
+    margin-bottom: 10px;
+}
+
+.card-icon mat-icon {
+    font-size: 36px;
+    width: 36px;
+    height: 36px;
+    color: #5b21b6;
+    /* violeta oscuro */
+}
+
+.card h2 {
+    margin: 4px 0 4px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #4c1d95;
+}
+
+.card p {
+    margin: 0 0 12px;
+    color: #4b5563;
+}
+
+.card-actions {
+    display: flex;
+    gap: 10px;
+}
+
+/* Responsive */
+@media (max-width: 800px) {
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}

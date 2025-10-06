@@ -1,0 +1,49 @@
+<header>
+    <mat-toolbar class="header" color="primary">
+        <div class="brand">
+            <mat-icon>school</mat-icon>
+            <span>Gestión de Capacitaciones</span>
+        </div>
+
+        <div class="spacer"></div>
+
+        <!-- Acciones rápidas en el header -->
+        <a mat-icon-button routerLink="/capacitacion" matTooltip="Crear capacitación" aria-label="Crear capacitación">
+            <mat-icon>post_add</mat-icon>
+        </a>
+        <a mat-icon-button routerLink="/consulta-capacitacion" matTooltip="Consultar capacitaciones"
+            aria-label="Consultar">
+            <mat-icon>search</mat-icon>
+        </a>
+    </mat-toolbar>
+</header>
+
+<main class="viewport">
+    <section class="cards">
+        <mat-card class="card">
+            <div class="card-icon">
+                <mat-icon>post_add</mat-icon>
+            </div>
+            <h2>Nueva capacitación</h2>
+            <p>Crea una nueva solicitud, define fechas, modalidad, formador y cupos.</p>
+            <div class="card-actions">
+                <a mat-raised-button color="primary" routerLink="/capacitacion">
+                    Crear
+                </a>
+            </div>
+        </mat-card>
+
+        <mat-card class="card">
+            <div class="card-icon">
+                <mat-icon>search</mat-icon>
+            </div>
+            <h2>Consultar</h2>
+            <p>Busca, filtra y administra las capacitaciones existentes.</p>
+            <div class="card-actions">
+                <a mat-stroked-button routerLink="/consulta-capacitacion">
+                    Ver listado
+                </a>
+            </div>
+        </mat-card>
+    </section>
+</main>

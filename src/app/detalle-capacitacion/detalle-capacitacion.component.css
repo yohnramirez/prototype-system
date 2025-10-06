@@ -1,0 +1,132 @@
+.viewport {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: #f6f4ff;
+}
+
+.page {
+    width: min(1100px, 95vw);
+    padding: 16px 20px;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 10px 30px rgba(76, 29, 149, 0.1);
+}
+
+.page h1 {
+    margin: 4px 0 16px;
+    font-weight: 700;
+    color: #5b21b6;
+}
+
+.tab-pad {
+    padding: 12px 4px;
+}
+
+h2 {
+    margin: 0 0 12px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #6d28d9;
+}
+
+/* Grid del formulario */
+form.grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(220px, 1fr));
+    gap: 16px;
+    align-items: start;
+}
+
+mat-form-field {
+    width: 100%;
+}
+
+.actions {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+/* Tabla simple y "zebra" */
+table {
+    width: 100%;
+    border: 1px solid rgba(124, 58, 237, 0.18);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+th.mat-mdc-header-cell {
+    background: #ede9fe;
+    color: #4c1d95;
+    font-weight: 600;
+}
+
+tr.mat-mdc-row:nth-child(even) {
+    background: #faf8ff;
+}
+
+.no-data {
+    text-align: center;
+    padding: 12px;
+    color: #6b7280;
+}
+
+/* Notas */
+.notes {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.notes .full {
+    flex: 1;
+}
+
+.note-list {
+    list-style: none;
+    padding: 0;
+    margin: 16px 0 0;
+}
+
+.note-list li {
+    border: 1px solid rgba(124, 58, 237, 0.18);
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+}
+
+.note-text {
+    margin-bottom: 6px;
+}
+
+.note-meta {
+    font-size: 12px;
+    color: #6b7280;
+}
+
+/* Responsivo */
+@media (max-width: 1200px) {
+    form.grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+    form.grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .page {
+        padding: 12px 14px;
+    }
+
+    form.grid {
+        grid-template-columns: 1fr;
+    }
+}
